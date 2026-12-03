@@ -1,20 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".35" stop-color="#e9b949"/><stop offset=".7" stop-color="#a96b12"/><stop offset="1" stop-color="#ffe49a"/></linearGradient>
- <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2d38b"/><stop offset=".5" stop-color="#bd8436"/><stop offset="1" stop-color="#704319"/></linearGradient>
- <linearGradient id="roll" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b1"/><stop offset=".45" stop-color="#d5a34c"/><stop offset="1" stop-color="#805018"/></linearGradient>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#242424"/><stop offset=".55" stop-color="#080808"/><stop offset="1" stop-color="#17120b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".48" stop-color="#e8bd58"/><stop offset="1" stop-color="#9b681f"/></linearGradient>
+ <linearGradient id="sheet" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f7dda0"/><stop offset=".48" stop-color="#d4a34c"/><stop offset="1" stop-color="#91602a"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24221d"/><stop offset="1" stop-color="#080808"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
 </defs>
-<rect width="1024" height="1024" rx="210" fill="#050505"/>
-<rect x="34" y="34" width="956" height="956" rx="184" fill="url(#bg)" stroke="url(#gold)" stroke-width="25"/>
-<rect x="68" y="68" width="888" height="888" rx="150" fill="none" stroke="#f4d47b" stroke-opacity=".25" stroke-width="5"/>
-<text x="512" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="86" font-weight="bold" letter-spacing="7" fill="url(#gold)">LINОLEUM</text>
-<path d="M280 395 L820 520 L755 785 L210 650Z" fill="url(#floor)" stroke="url(#gold)" stroke-width="15" stroke-linejoin="round"/>
-<path d="M310 425 L790 536 M290 490 L775 604 M265 560 L760 680" fill="none" stroke="#f8dfa1" stroke-opacity=".55" stroke-width="8"/>
-<path d="M420 430 L355 686 M565 463 L500 720 M700 495 L635 753" fill="none" stroke="#704319" stroke-opacity=".65" stroke-width="7"/>
-<path d="M180 330 Q195 280 255 295 L700 400 Q760 415 742 470 Q725 520 670 505 L225 400 Q160 385 180 330Z" fill="url(#roll)" stroke="url(#gold)" stroke-width="14"/>
-<ellipse cx="202" cy="350" rx="42" ry="62" transform="rotate(-18 202 350)" fill="#3b2815" stroke="url(#gold)" stroke-width="13"/>
-<ellipse cx="202" cy="350" rx="19" ry="34" transform="rotate(-18 202 350)" fill="#080808" stroke="#e9b949" stroke-width="8"/>
-<path d="M250 302 L690 408" stroke="#fff0b0" stroke-opacity=".65" stroke-width="9" stroke-linecap="round"/>
-<text x="512" y="890" text-anchor="middle" font-family="Arial,sans-serif" font-size="82" font-weight="bold" letter-spacing="12" fill="url(#gold)">PRIME</text>
+<rect width="1024" height="1024" rx="224" fill="#050505"/>
+<rect x="34" y="34" width="956" height="956" rx="194" fill="url(#dark)" stroke="url(#gold)" stroke-width="20"/>
+<circle cx="512" cy="490" r="330" fill="#000" opacity=".35" filter="url(#shadow)"/>
+<!-- A single flowing sheet of flooring -->
+<path d="M285 510 C345 480 408 480 470 503 L790 622 Q829 638 809 679 L760 790 Q744 825 706 809 L285 650 Q247 635 262 594Z" fill="url(#sheet)" stroke="#f3d58a" stroke-width="13" stroke-linejoin="round"/>
+<path d="M312 555 L757 721 M294 603 L738 769" fill="none" stroke="#fff0bf" stroke-opacity=".46" stroke-width="9" stroke-linecap="round"/>
+<!-- Roll -->
+<path d="M244 350 C250 292 303 267 365 287 L706 399 C760 417 786 457 766 502 C748 544 704 554 654 536 L300 419 C260 406 237 383 244 350Z" fill="url(#sheet)" stroke="url(#gold)" stroke-width="15"/>
+<ellipse cx="270" cy="355" rx="54" ry="79" transform="rotate(-18 270 355)" fill="#7a511f" stroke="#f0cc78" stroke-width="13"/>
+<ellipse cx="270" cy="355" rx="31" ry="51" transform="rotate(-18 270 355)" fill="#15110b" stroke="#d7a64c" stroke-width="10"/>
+<ellipse cx="270" cy="355" rx="13" ry="25" transform="rotate(-18 270 355)" fill="#050505"/>
+<path d="M327 300 L704 423" fill="none" stroke="#fff4d0" stroke-opacity=".75" stroke-width="12" stroke-linecap="round"/>
+<!-- Subtle LP monogram -->
+<text x="512" y="914" text-anchor="middle" font-family="Arial,sans-serif" font-size="72" font-weight="800" letter-spacing="16" fill="url(#gold)">LP</text>
 </svg>
