@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".28" stop-color="#f5cf62"/><stop offset=".62" stop-color="#b87916"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
- <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b77a35"/><stop offset="1" stop-color="#4c2b13"/></linearGradient>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#242424"/><stop offset=".55" stop-color="#090909"/><stop offset="1" stop-color="#17120b"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".35" stop-color="#e9b949"/><stop offset=".7" stop-color="#a96b12"/><stop offset="1" stop-color="#ffe49a"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2d38b"/><stop offset=".5" stop-color="#bd8436"/><stop offset="1" stop-color="#704319"/></linearGradient>
+ <linearGradient id="roll" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b1"/><stop offset=".45" stop-color="#d5a34c"/><stop offset="1" stop-color="#805018"/></linearGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#242424"/><stop offset=".55" stop-color="#080808"/><stop offset="1" stop-color="#17120b"/></linearGradient>
 </defs>
-<rect width="1024" height="1024" rx="220" fill="#050505"/>
-<rect x="36" y="36" width="952" height="952" rx="190" fill="url(#bg)" stroke="url(#gold)" stroke-width="26"/>
-<rect x="70" y="70" width="884" height="884" rx="160" fill="none" stroke="#f4d47b" stroke-opacity=".25" stroke-width="5"/>
-<path d="M210 390 L512 160 L814 390" fill="none" stroke="#000" stroke-width="82" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
-<path d="M210 378 L512 150 L814 378" fill="none" stroke="url(#gold)" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M360 350 V285 H430 V350 M594 350 V285 H664 V350" fill="none" stroke="url(#gold)" stroke-width="22"/>
-<text x="512" y="660" text-anchor="middle" font-family="Georgia,serif" font-size="370" font-weight="bold" letter-spacing="-30" fill="url(#gold)" stroke="#7c4b0d" stroke-width="5">LP</text>
-<path d="M145 725 Q512 650 879 725 L879 825 Q512 752 145 825Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="10"/>
-<path d="M180 748 Q512 682 844 748 M180 785 Q512 720 844 785" fill="none" stroke="#f0c879" stroke-opacity=".65" stroke-width="7"/>
-<path d="M270 738 L270 805 M512 690 L512 765 M750 738 L750 805" stroke="#321b0d" stroke-width="7" opacity=".8"/>
-<text x="512" y="900" text-anchor="middle" font-family="Arial,sans-serif" font-size="74" font-weight="bold" letter-spacing="10" fill="#f6d77c">PRIME</text>
+<rect width="1024" height="1024" rx="210" fill="#050505"/>
+<rect x="34" y="34" width="956" height="956" rx="184" fill="url(#bg)" stroke="url(#gold)" stroke-width="25"/>
+<rect x="68" y="68" width="888" height="888" rx="150" fill="none" stroke="#f4d47b" stroke-opacity=".25" stroke-width="5"/>
+<text x="512" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="86" font-weight="bold" letter-spacing="7" fill="url(#gold)">LINОLEUM</text>
+<path d="M280 395 L820 520 L755 785 L210 650Z" fill="url(#floor)" stroke="url(#gold)" stroke-width="15" stroke-linejoin="round"/>
+<path d="M310 425 L790 536 M290 490 L775 604 M265 560 L760 680" fill="none" stroke="#f8dfa1" stroke-opacity=".55" stroke-width="8"/>
+<path d="M420 430 L355 686 M565 463 L500 720 M700 495 L635 753" fill="none" stroke="#704319" stroke-opacity=".65" stroke-width="7"/>
+<path d="M180 330 Q195 280 255 295 L700 400 Q760 415 742 470 Q725 520 670 505 L225 400 Q160 385 180 330Z" fill="url(#roll)" stroke="url(#gold)" stroke-width="14"/>
+<ellipse cx="202" cy="350" rx="42" ry="62" transform="rotate(-18 202 350)" fill="#3b2815" stroke="url(#gold)" stroke-width="13"/>
+<ellipse cx="202" cy="350" rx="19" ry="34" transform="rotate(-18 202 350)" fill="#080808" stroke="#e9b949" stroke-width="8"/>
+<path d="M250 302 L690 408" stroke="#fff0b0" stroke-opacity=".65" stroke-width="9" stroke-linecap="round"/>
+<text x="512" y="890" text-anchor="middle" font-family="Arial,sans-serif" font-size="82" font-weight="bold" letter-spacing="12" fill="url(#gold)">PRIME</text>
 </svg>
