@@ -23,6 +23,11 @@ jobs:
         run: npm install
       - name: Add Android platform
         run: npx cap add android
+      - name: Generate Android launcher icon
+        run: |
+          mkdir -p resources
+          node -e "require('sharp')('www/assets/icon.svg').resize(1024,1024).png().toFile('resources/icon.png')"
+          npx capacitor-assets generate --android
       - name: Sync app
         run: npx cap sync android
       - name: Build debug APK
