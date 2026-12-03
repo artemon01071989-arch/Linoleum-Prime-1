@@ -9,7 +9,7 @@ let products=[];try{products=JSON.parse(localStorage.getItem('lp_products')||'nu
 let page='home',filter='Усі',query='';const app=document.getElementById('app');
 function save(){localStorage.setItem('lp_products',JSON.stringify(products))}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function photo(p){if(p.photo)return `<img src="${p.photo}" alt="${esc(p.name)}">`;let bg=p.kind==='marble'?'linear-gradient(135deg,#e5e0d4,#a6a39a 30%,#f0eee8 52%,#99958d)':p.kind==='pine'?'repeating-linear-gradient(95deg,#d5b37b,#e8d2a4 9px,#b58e5b 13px,#ead5a9 23px)': 'repeating-linear-gradient(92deg,#9a7047,#d0a875 12px,#765337 17px,#bd9465 31px)';return `<div class="product-photo" style="background:${bg}"><span class="texture">LP</span></div>`}
+function photo(p){if(p.photo)return `<div class="product-photo"><img src="${p.photo}" alt="${esc(p.name)}"></div>`;let bg=p.kind==='marble'?'linear-gradient(135deg,#e5e0d4,#a6a39a 30%,#f0eee8 52%,#99958d)':p.kind==='pine'?'repeating-linear-gradient(95deg,#d5b37b,#e8d2a4 9px,#b58e5b 13px,#ead5a9 23px)': 'repeating-linear-gradient(92deg,#9a7047,#d0a875 12px,#765337 17px,#bd9465 31px)';return `<div class="product-photo" style="background:${bg}"><span class="texture">LP</span></div>`}
 function setPage(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 function render(){if(page==='home')home();if(page==='catalog')catalog();if(page==='calc')calculator()}
