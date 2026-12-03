@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#101010"/><rect x="24" y="24" width="464" height="464" rx="82" fill="none" stroke="#d7ad50" stroke-width="12"/><path d="M112 125h288v44H160v66h208v43H160v109h-48z" fill="#e8c36b"/><path d="M210 330h92l-46-81z" fill="#d7ad50"/><text x="256" y="420" font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#f8f0dc">PRIME</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".28" stop-color="#f5cf62"/><stop offset=".62" stop-color="#b87916"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b77a35"/><stop offset="1" stop-color="#4c2b13"/></linearGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#242424"/><stop offset=".55" stop-color="#090909"/><stop offset="1" stop-color="#17120b"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1024" height="1024" rx="220" fill="#050505"/>
+<rect x="36" y="36" width="952" height="952" rx="190" fill="url(#bg)" stroke="url(#gold)" stroke-width="26"/>
+<rect x="70" y="70" width="884" height="884" rx="160" fill="none" stroke="#f4d47b" stroke-opacity=".25" stroke-width="5"/>
+<path d="M210 390 L512 160 L814 390" fill="none" stroke="#000" stroke-width="82" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
+<path d="M210 378 L512 150 L814 378" fill="none" stroke="url(#gold)" stroke-width="62" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 350 V285 H430 V350 M594 350 V285 H664 V350" fill="none" stroke="url(#gold)" stroke-width="22"/>
+<text x="512" y="660" text-anchor="middle" font-family="Georgia,serif" font-size="370" font-weight="bold" letter-spacing="-30" fill="url(#gold)" stroke="#7c4b0d" stroke-width="5">LP</text>
+<path d="M145 725 Q512 650 879 725 L879 825 Q512 752 145 825Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="10"/>
+<path d="M180 748 Q512 682 844 748 M180 785 Q512 720 844 785" fill="none" stroke="#f0c879" stroke-opacity=".65" stroke-width="7"/>
+<path d="M270 738 L270 805 M512 690 L512 765 M750 738 L750 805" stroke="#321b0d" stroke-width="7" opacity=".8"/>
+<text x="512" y="900" text-anchor="middle" font-family="Arial,sans-serif" font-size="74" font-weight="bold" letter-spacing="10" fill="#f6d77c">PRIME</text>
+</svg>
