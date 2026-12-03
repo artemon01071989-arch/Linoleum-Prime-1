@@ -1,5 +1,5 @@
 -- Linoleum Prime shared catalog: run this entire script in Supabase SQL Editor.
--- Before running: replace admin@example.com with the email used for the store owner's Supabase Auth account.
+-- Before running: replace artemon01071989@gmail.com with the email used for the store owner's Supabase Auth account.
 create extension if not exists pgcrypto;
 
 create table if not exists public.products (
