@@ -1,0 +1,6 @@
+{
+  "appId": "ua.linoleumprime.shop",
+  "appName": "Linoleum Prime",
+  "webDir": "www",
+  "server": {"androidScheme": "https" }
+}
