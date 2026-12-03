@@ -1,0 +1,9 @@
+{
+  "name": "linoleum-prime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Linoleum Prime Android shop",
+  "scripts": {"build": "echo Capacitor web assets ready"},
+  "dependencies": {"@capacitor/android": "^7.4.3", "@capacitor/core": "^7.4.3"},
+  "devDependencies": {"@capacitor/cli": "^7.4.3"}
+}
