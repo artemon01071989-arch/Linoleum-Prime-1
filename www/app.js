@@ -27,7 +27,39 @@ function render(){if(page==='home')home();if(page==='catalog')catalog();if(page=
 function home(){app.innerHTML=`<section class="hero"><div class="eyebrow">ПІДЛОГА, ЯКА СТВОРЮЄ ЗАТИШОК</div><h1>LINОLEUM PRIME</h1><p>Лінолеум від виробників Алекс, Лінопласт та Tarkett. Допоможемо підібрати покриття для вашого дому.</p><button class="btn primary" id="goCatalog">ПЕРЕЙТИ ДО КАТАЛОГУ</button></section><h2>Наші переваги</h2><div class="featuregrid"><div class="feature"><b>✓ Вибір</b>Різні дизайни та ширина рулонів</div><div class="feature"><b>✓ Розрахунок</b>Площа та орієнтовна вартість</div><div class="feature"><b>✓ Замовлення</b>Зручний зв’язок через Viber</div><div class="feature"><b>✓ Підтримка</b>Консультація телефоном</div></div><h2>Зв’язатися з нами</h2><button class="btn" onclick="callPhone('${PHONE1}')">☎ ${PHONE1}</button><button class="btn" onclick="callPhone('${PHONE2}')">☎ ${PHONE2}</button>`;document.getElementById('goCatalog').onclick=()=>setPage('catalog')}
 function catalog(){let arr=products.filter(p=>(filter==='Усі'||p.brand===filter)&&(`${p.name} ${p.brand} ${p.description}`.toLowerCase().includes(query.toLowerCase())));app.innerHTML=`<h2>Каталог лінолеуму</h2><input class="search" id="search" placeholder="Пошук товару..." value="${esc(query)}"><div class="filters">${['Усі','Алекс','Лінопласт','Tarkett'].map(b=>`<button class="${filter===b?'active':''}" data-filter="${b}">${b}</button>`).join('')}</div><div class="cataloggrid">${arr.length?arr.map(card).join(''):'<div class="empty">Товарів не знайдено</div>'}</div>`;document.getElementById('search').addEventListener('input',e=>{query=e.target.value;catalog()});document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;catalog()});document.querySelectorAll('[data-order]').forEach(b=>b.onclick=()=>orderForm(b.dataset.order))}
 function card(p){return `<article class="product">${photo(p)}<h3>${esc(p.name)}</h3><div class="muted">Виробник: ${esc(p.brand)} · Ширина: ${esc(p.width||'—')}</div><p class="desc">${esc(p.description||'')}</p><div class="price">${Number(p.price).toLocaleString('uk-UA')} грн / м²</div><button class="btn primary" data-order="${p.id}">ЗАМОВИТИ ЦЕЙ ТОВАР</button></article>`}
-function calculator(){app.innerHTML=`<h2>Калькулятор лінолеуму</h2><section class="panel"><p class="muted">Введіть ширину та довжину приміщення в метрах. Десяткові значення можна вводити через кому або крапку: 2,5 · 3,6 · 5,7.</p><label>Ширина, м</label><input id="cw" inputmode="decimal" placeholder="Наприклад 3,6"><label>Довжина, м</label><input id="cl" inputmode="decimal" placeholder="Наприклад 5,7"><label>Ціна за 1 м², грн</label><input id="cp" inputmode="decimal" placeholder="Наприклад 250"><button class="btn primary" id="calculate">РОЗРАХУВАТИ</button><div class="result" id="calcResult">Площа: —<strong>Вартість: —</strong></div><p class="hint">Розрахунок орієнтовний і не враховує запас на підрізання.</p></section>`;document.getElementById('calculate').onclick=()=>{let w=num('cw'),l=num('cl'),p=num('cp'),r=document.getElementById('calcResult');if(w<=0||l<=0||p<=0){r.innerHTML='Перевірте введені значення.';return}let a=w*l,t=a*p;r.innerHTML=`Площа: ${fmt(a)} м²<strong>Вартість: ${fmt(t)} грн</strong><span class="hint">${fmt(w)} × ${fmt(l)} × ${fmt(p)} грн/м²</span>`}}
+function calculator(){
+ app.innerHTML=`<h2>Калькулятор лінолеуму</h2>
+ <section class="calc-shell">
+  <div class="calc-intro"><span class="calc-mark">LP</span><div><b>РОЗРАХУНОК ВАРТОСТІ</b><small>Швидко порахуйте площу та ціну покриття</small></div></div>
+  <div class="calc-fields">
+   <div class="calc-field"><label for="cw">Ширина приміщення</label><div class="calc-input-wrap"><input id="cw" inputmode="decimal" autocomplete="off" placeholder="0,00"><span>м</span></div></div>
+   <div class="calc-field"><label for="cl">Довжина приміщення</label><div class="calc-input-wrap"><input id="cl" inputmode="decimal" autocomplete="off" placeholder="0,00"><span>м</span></div></div>
+   <div class="calc-field calc-price-field"><label for="cp">Ціна за 1 м²</label><div class="calc-input-wrap"><input id="cp" inputmode="decimal" autocomplete="off" placeholder="0,00"><span>грн</span></div></div>
+  </div>
+  <div class="calc-results">
+   <div class="calc-area"><span>Загальна площа</span><strong id="calcArea">0,00 <small>м²</small></strong></div>
+   <div class="calc-total"><span>До сплати</span><strong id="calcTotal">0,00 <small>грн</small></strong></div>
+  </div>
+  <div class="calc-actions"><button class="btn primary" id="calculate" type="button">✓ РОЗРАХУВАТИ</button><button class="btn calc-reset" id="calcReset" type="button">Очистити</button></div>
+  <p class="calc-note">Вводьте значення через кому або крапку. Наприклад: 2,5 або 2.5. Розрахунок без урахування запасу на підрізання.</p>
+ </section>`;
+ const update=()=>{
+  const w=num('cw'),l=num('cl'),p=num('cp');
+  const area=w>0&&l>0?w*l:0,total=area>0&&p>0?area*p:0;
+  document.getElementById('calcArea').innerHTML=`${fmt(area)} <small>м²</small>`;
+  document.getElementById('calcTotal').innerHTML=`${fmt(total)} <small>грн</small>`;
+ };
+ ['cw','cl','cp'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+ document.getElementById('calculate').onclick=()=>{
+  const w=num('cw'),l=num('cl'),p=num('cp');
+  if(w<=0||l<=0||p<=0){alert('Введіть ширину, довжину та ціну більше нуля.');return}
+  update();
+ };
+ document.getElementById('calcReset').onclick=()=>{
+  ['cw','cl','cp'].forEach(id=>document.getElementById(id).value='');
+  update();document.getElementById('cw').focus();
+ };
+}
 function num(id){return Number((document.getElementById(id).value||'').replace(',','.'))||0}function fmt(n){return n.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})}
 const modal=document.getElementById('modal'),mc=document.getElementById('modalContent');function openModal(html){mc.innerHTML=html;modal.classList.remove('hidden')}function closeModal(){modal.classList.add('hidden')}document.getElementById('closeModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 function callPhone(n){location.href='tel:'+n}
